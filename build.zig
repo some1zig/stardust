@@ -4,18 +4,18 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const pulsar = b.addModule("pulsar", .{
-        .root_source_file = b.path("../pulsar/main.zig"),
+    const nyxDep = b.dependency("nyx", .{
         .target = target,
         .optimize = optimize,
     });
+    const nyx = nyxDep.module("nyx");
 
     const stardust = b.addModule("stardust", .{
         .root_source_file = b.path("main.zig"),
         .target = target,
         .optimize = optimize,
     });
-    stardust.addImport("pulsar", pulsar);
+    stardust.addImport("pulsar", nyx);
 
     const tests = b.addTest(.{ .root_module = stardust });
     const runTests = b.addRunArtifact(tests);
