@@ -16,7 +16,7 @@ fn trimZeros(version: []const u8) []const u8 {
     return result;
 }
 
-pub fn detect(io: std.Io, buf: *[92]u8) Rom {
+pub fn detect(_: std.Io, buf: *[92]u8) Rom {
     const raw = pulsar.readProp("ro.build.version.oplusrom.display", buf) catch {
         // TEMP DEBUG
         //std.debug.print("oplusrom.display error: {s}\n", .{@errorName(e)});

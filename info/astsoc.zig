@@ -20,7 +20,7 @@ pub const Error = error{
 /// Reads ro.product.cpuinfo via /dev/__properties__ and returns marketing name.
 /// SM8850 -> Snapdragon® 8 Elite Gen 5 Mobile Platform
 /// Falls back to raw ID if not in XML table.
-pub fn getSocName(io: std.Io, out: *[92]u8) Error![]const u8 {
+pub fn getSocName(_: std.Io, out: *[92]u8) Error![]const u8 {
     if (pulsar.readProp("ro.product.oplus.cpuinfo", out)) |raw| {
         return astxml.getCpuInfoName(raw);
     } else |_| {}

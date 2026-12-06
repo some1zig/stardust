@@ -6,7 +6,7 @@ pub const Device = struct {
     marketingName: ?[]const u8 = null,
 };
 
-pub fn detectDevice(io: std.Io, marketOut: *[92]u8, modelOut: *[92]u8) Device {
+pub fn detectDevice(_: std.Io, marketOut: *[92]u8, modelOut: *[92]u8) Device {
     var d: Device = .{};
     if (pulsar.readProp("ro.vendor.oplus.market.name", marketOut)) |raw| {
         d.marketingName = raw;
