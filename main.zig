@@ -9,7 +9,7 @@ const std = @import("std");
 pub const astsoc = @import("info/astsoc.zig");
 pub const astmem = @import("sys/astmem.zig");
 pub const astcores = @import("sys/astcores.zig");
-pub const astout = @import("core/astout.zig");
+pub const vxrt = @import("vxrt");
 pub const astname = @import("sys/astname.zig");
 pub const astxml = @import("info/astxml.zig");
 pub const asthost = @import("info/asthost.zig");
@@ -136,10 +136,9 @@ pub fn detectShellString() ?[]const u8 {
 
 // Files only run their tests if something references them.
 test {
-    _ = @import("sys/astfs.zig");
+    _ = @import("vxrt");
     _ = @import("nyx");
     _ = @import("info/astsoc.zig");
     _ = @import("sys/astmem.zig");
     _ = @import("sys/astcores.zig");
-    _ = @import("core/astout.zig");
 }

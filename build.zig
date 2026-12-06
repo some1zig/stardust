@@ -10,12 +10,19 @@ pub fn build(b: *std.Build) void {
     });
     const nyx = nyxDep.module("nyx");
 
+    const vxrtDep = b.dependency("vxrt", .{
+        .target = target,
+        .optimize = optimize,
+    });
+    const vxrt = vxrtDep.module("vxrt");
+
     const stardust = b.addModule("stardust", .{
         .root_source_file = b.path("main.zig"),
         .target = target,
         .optimize = optimize,
     });
     stardust.addImport("nyx", nyx);
+    stardust.addImport("vxrt", vxrt);
 
     const tests = b.addTest(.{ .root_module = stardust });
     const runTests = b.addRunArtifact(tests);

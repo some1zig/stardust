@@ -2,7 +2,7 @@
 //! frequency, so no big/LITTLE assumption is made.
 
 const std = @import("std");
-const astfs = @import("astfs.zig");
+const vxrt = @import("vxrt");
 
 const maxCpus = 256;
 const maxGroups = 16;
@@ -95,10 +95,19 @@ fn markCpus(list: []const u8, seen: *[maxCpus]bool) u16 {
     return count;
 }
 
-fn readPolicyFile(io: std.Io, n: usize, name: []const u8, buf: []u8) ?[]const u8 {
+fn readFileZ(path_z: [*:0]const u8, buf: []u8) ?usize {
+    const fd = vxrt.openRead(path_z) orelse return null;
+    defer vxrt.closeFd(fd);
+    const rc = std.os.linux.read(fd, buf.ptr, buf.len);
+    const signed: isize = @bitCast(rc);
+    if (signed <= 0) return null;
+    return @intCast(signed);
+}
+
+fn readPolicyFile(_: std.Io, n: usize, name: []const u8, buf: []u8) ?[]const u8 {
     var path: [96]u8 = undefined;
-    const p = std.fmt.bufPrint(&path, policyDir ++ "{d}/{s}", .{ n, name }) catch return null;
-    const len = astfs.readFile(io, p, buf) orelse return null;
+    const p = std.fmt.bufPrintZ(&path, policyDir ++ "{d}/{s}", .{ n, name }) catch return null;
+    const len = readFileZ(p, buf) orelse return null;
     return buf[0..len];
 }
 
@@ -115,9 +124,9 @@ fn readFreq(io: std.Io, n: usize) ?u32 {
     return null;
 }
 
-fn cpuLimit(io: std.Io) usize {
+fn cpuLimit(_: std.Io) usize {
     var buf: [64]u8 = undefined;
-    const len = astfs.readFile(io, "/sys/devices/system/cpu/possible", &buf) orelse return maxCpus;
+    const len = readFileZ("/sys/devices/system/cpu/possible", &buf) orelse return maxCpus;
     const hi = lastNumber(buf[0..len]) orelse return maxCpus;
     return @min(@as(usize, hi) + 1, maxCpus);
 }
