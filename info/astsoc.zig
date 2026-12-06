@@ -1,7 +1,7 @@
 //! astsoc: reads an Android system property straight from /dev/__properties__.
 
 const std = @import("std");
-const pulsar = @import("pulsar");
+const nyx = @import("nyx");
 const astxml = @import("astxml.zig");
 
 pub const Error = error{
@@ -21,11 +21,11 @@ pub const Error = error{
 /// SM8850 -> Snapdragon® 8 Elite Gen 5 Mobile Platform
 /// Falls back to raw ID if not in XML table.
 pub fn getSocName(_: std.Io, out: *[92]u8) Error![]const u8 {
-    if (pulsar.readProp("ro.product.oplus.cpuinfo", out)) |raw| {
+    if (nyx.readProp("ro.product.oplus.cpuinfo", out)) |raw| {
         return astxml.getCpuInfoName(raw);
     } else |_| {}
 
-    const raw2 = try pulsar.readProp("ro.soc.model", out);
+    const raw2 = try nyx.readProp("ro.soc.model", out);
     var clean = raw2;
     if (clean.len > 0 and clean[clean.len - 1] == 'P') clean = clean[0 .. clean.len - 1];
     return astxml.getCpuInfoName(clean);

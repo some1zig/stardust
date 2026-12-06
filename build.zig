@@ -15,7 +15,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    stardust.addImport("pulsar", nyx);
+    stardust.addImport("nyx", nyx);
 
     const tests = b.addTest(.{ .root_module = stardust });
     const runTests = b.addRunArtifact(tests);

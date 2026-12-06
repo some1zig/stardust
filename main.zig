@@ -137,7 +137,7 @@ pub fn detectShellString() ?[]const u8 {
 // Files only run their tests if something references them.
 test {
     _ = @import("sys/astfs.zig");
-    _ = @import("pulsar");
+    _ = @import("nyx");
     _ = @import("info/astsoc.zig");
     _ = @import("sys/astmem.zig");
     _ = @import("sys/astcores.zig");

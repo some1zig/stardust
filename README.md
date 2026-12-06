@@ -2,7 +2,7 @@
 
 Hardware and OS detection engine for **Astrelis**, written in Zig for Android/Termux.
 
-Stardust reads system information directly from `/proc`, `/sys`, and Android's `/dev/__properties__/` (via **Pulsar**), returning raw optional values for frontends to format.
+Stardust reads system information directly from `/proc`, `/sys`, and Android's `/dev/__properties__/` (via **Nyx**), returning raw optional values for frontends to format.
 
 ## Modules
 
