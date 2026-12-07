@@ -16,7 +16,7 @@ const sdkernel = @import("detect/kernel.zig");
 const sdrom = @import("detect/rom.zig");
 const sdtime = @import("detect/uptime.zig");
 const sdpkg = @import("detect/packages.zig");
-const sderm = @import("detect/terminal.zig");
+const sderm = @import("detect/terminal/terminal.zig");
 const sdshell = @import("detect/shell/shell.zig");
 
 pub var ioHandle: ?std.Io = null;
@@ -38,6 +38,7 @@ pub const detectRomString = sdrom.sdDetectRomString;
 pub const detectRomVersion = sdrom.sdDetectRomVersion;
 pub const detectPackagesCount = sdpkg.sdDetectPackagesCount;
 pub const detectTerminalString = sderm.sdDetectTerminalString;
+pub const detectTerminalVersion = sderm.sdDetectTerminalVersion;
 pub const detectTotalCoreCount = sdcores.sdDetectTotalCoreCount;
 pub const detectClusters = sdcores.sdDetectClusters;
 pub const detectTotalMem = sdmem.sdDetectTotalMem;

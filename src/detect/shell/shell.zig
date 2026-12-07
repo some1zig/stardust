@@ -7,6 +7,7 @@ const processTree = @import("processTree.zig");
 pub const ShellInfo = struct {
     name: []const u8,
     path: []const u8,
+    version: ?[]const u8 = null,
 };
 
 pub fn sdDetectShellString(exeOut: *[std.fs.max_path_bytes]u8) ?ShellInfo {
@@ -14,12 +15,15 @@ pub fn sdDetectShellString(exeOut: *[std.fs.max_path_bytes]u8) ?ShellInfo {
     const root = @import("../../root.zig");
     const io = root.ioHandle orelse return null;
     if (processTree.sdShellWalkProc(io, exeOut)) |procShell| {
+        const Static = struct {
+            threadlocal var verBuf: [64]u8 = undefined;
+        };
         return .{
             .name = procShell.name,
             .path = procShell.path,
+            .version = processTree.sdDetectShellVersion(procShell.name, procShell.path, &Static.verBuf),
         };
     }
-
     const init = root.initHandle orelse return null;
     const shellPath = init.environ_map.get("SHELL") orelse return null;
     if (shellPath.len == 0) return null;
