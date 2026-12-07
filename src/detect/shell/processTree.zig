@@ -80,7 +80,7 @@ pub fn sdShellWalkProc(io: std.Io, exeOut: *[std.fs.max_path_bytes]u8) ?FoundShe
         if (isKnownShellName(statInfo.comm)) {
             if (readProcExe(io, curPid, exeOut)) |exePath| {
                 return .{
-                    .name = sdShellPathToName(statInfo.comm),
+                    .name = sdShellPathToName(exePath),
                     .path = exePath,
                 };
             }
