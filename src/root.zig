@@ -5,11 +5,11 @@
 //! Sizes are in bytes, frequencies in kHz. Frontends do the formatting.
 
 const std = @import("std");
+const vxrt = @import("vxrt");
 
 pub const astsoc = @import("info/astsoc.zig");
 pub const astmem = @import("sys/astmem.zig");
 pub const astcores = @import("sys/astcores.zig");
-pub const vxrt = @import("vxrt");
 pub const astname = @import("sys/astname.zig");
 pub const astxml = @import("info/astxml.zig");
 pub const asthost = @import("info/asthost.zig");
@@ -17,6 +17,7 @@ pub const astkernel = @import("info/astkernel.zig");
 pub const astrom = @import("info/astrom.zig");
 pub const asttime = @import("info/asttime.zig");
 pub const astpkg = @import("info/astpkg.zig");
+pub const asterm = @import("info/asterm.zig");
 
 var ioHandle: ?std.Io = null;
 var initHandle: ?std.process.Init = null;
@@ -91,6 +92,13 @@ pub fn detectRomVersion() ?usize {
 pub fn detectPackagesCount() ?astpkg.Pkgs {
     const io = ioHandle orelse return null;
     return astpkg.detect(io);
+}
+
+// Detects Terminal (WIP)
+// Detection won't be perfect.
+pub fn detectTerminalString() ?[]const u8 {
+    const i = initHandle orelse return null;
+    asterm.getTerm(i);
 }
 
 // Hostname/Nodename if known, this internally uses,
