@@ -2,6 +2,7 @@
 //! No allocator, no libc. Returns null if the database doesn't exist.
 
 const std = @import("std");
+const root = @import("../root.zig");
 
 pub const Pkgs = struct {
     dpkg: ?u32 = null,
@@ -86,4 +87,9 @@ test "dpkg count" {
         \\
     ;
     try std.testing.expectEqual(@as(u32, 2), countDpkgStatus(text));
+}
+
+pub fn sdDetectPackagesCount() ?Pkgs {
+    const io = root.ioHandle orelse return null;
+    return detect(io);
 }

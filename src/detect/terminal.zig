@@ -1,5 +1,6 @@
 // Asterm: Terminal detector for Stardust
 const std = @import("std");
+const root = @import("../root.zig");
 
 // Lookup table to prettify Term names
 pub inline fn prettifyName(n: []const u8) []const u8 {
@@ -99,4 +100,9 @@ pub fn getTerm(init: std.process.Init) ?[]const u8 {
         return prettifyName(termProgram);
     }
     return term;
+}
+
+pub fn sdDetectTerminalString() ?[]const u8 {
+    const i = root.initHandle orelse return null;
+    return getTerm(i);
 }

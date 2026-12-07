@@ -1,6 +1,7 @@
 //! astmem: memory detection from /proc/meminfo.
 
 const std = @import("std");
+const root = @import("../root.zig");
 
 pub const Memory = struct {
     total: u64 = 0,
@@ -158,4 +159,24 @@ test "formatSize" {
     try std.testing.expectEqualStrings("7.45 GiB", formatSize(&b, 8_000_000_000));
     try std.testing.expectEqualStrings("512.00 MiB", formatSize(&b, 512 << 20));
     try std.testing.expectEqualStrings("0.00 MiB", formatSize(&b, 0));
+}
+
+fn detectMemoryStruct() ?Memory {
+    const io = root.ioHandle orelse return null;
+    return detect(io);
+}
+
+pub fn sdDetectTotalMem() ?u64 {
+    const m = detectMemoryStruct() orelse return null;
+    return m.total;
+}
+
+pub fn sdDetectAvailableMem() ?u64 {
+    const m = detectMemoryStruct() orelse return null;
+    return m.availableBytes();
+}
+
+pub fn sdDetectUsedMem() ?u64 {
+    const m = detectMemoryStruct() orelse return null;
+    return m.used();
 }

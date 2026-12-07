@@ -7,3 +7,7 @@ pub fn detect() ?usize {
     if (ts.sec < 0) return null;
     return @intCast(ts.sec);
 }
+
+pub fn sdDetectUptimeSeconds() ?u64 {
+    return detect();
+}

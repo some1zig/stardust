@@ -2,6 +2,9 @@
 
 const std = @import("std");
 const nyx = @import("nyx");
+const root = @import("../root.zig");
+
+var romBuf: [92]u8 = undefined;
 
 pub const Rom = struct {
     name: ?[]const u8 = null,
@@ -27,4 +30,17 @@ pub fn detect(_: std.Io, buf: *[92]u8) Rom {
     //std.debug.print("trimmed: '{s}' len={d}\n", .{ ver, ver.len });
     if (ver.len > 0) return .{ .name = "ColorOS", .version = ver };
     return .{};
+}
+
+fn detectRom() Rom {
+    const io = root.ioHandle orelse return .{};
+    return detect(io, &romBuf);
+}
+
+pub fn sdDetectRomString() ?[]const u8 {
+    return detectRom().name orelse null;
+}
+
+pub fn sdDetectRomVersion() ?usize {
+    return std.fmt.parseInt(usize, detectRom().version orelse "", 10) catch return null;
 }

@@ -1,0 +1,280 @@
+.{
+    .processors = .{
+        .MT6899 = .{
+            .name_cn = "MediaTek 天玑 8400-MAX",
+            .name_en = "MediaTek Dimensity 8400-MAX",
+        },
+        .MT6989 = .{
+            .name_cn = "MediaTek 天玑 9300 旗舰5G生成式 AI 移动芯片",
+            .name_en = "MediaTek Dimensity 9300",
+        },
+        .MT6985T = .{
+            .name_cn = "天玑 9200+ 八核",
+            .name_en = "Dimensity 9200+ Octa-core",
+        },
+        .MT6878 = .{
+            .name_cn = "MediaTek 天玑 7300",
+            .name_en = "MediaTek Dimensity 7300",
+        },
+        .SM8650 = .{
+            .name_cn = "第三代骁龙®8 移动平台",
+            .name_en = "Snapdragon® 8 Gen 3 Mobile Platform",
+        },
+        .SM6450 = .{
+            .name_cn = "第一代骁龙®6 移动平台",
+            .name_en = "Snapdragon® 6 Gen 1 Mobile Platform",
+        },
+        .SM7435 = .{
+            .name_cn = "第二代骁龙®7s 移动平台",
+            .name_en = "Snapdragon® 7s Gen 2 Mobile Platform",
+        },
+        .MT6769 = .{
+            .name_cn = "MediaTek Helio G85",
+            .name_en = "MediaTek Helio G85",
+        },
+        .SM7675 = .{
+            .name_cn = "第三代骁龙®7+ 移动平台",
+            .name_en = "Snapdragon® 7+ Gen 3 Mobile Platform",
+        },
+        .SM7550 = .{
+            .name_cn = "第三代骁龙®7 移动平台",
+            .name_en = "Snapdragon® 7 Gen 3 Mobile Platform",
+        },
+        .SM8635 = .{
+            .name_cn = "第三代骁龙®8s 移动平台",
+            .name_en = "Snapdragon® 8s Gen 3 Mobile Platform",
+        },
+        .MT6835T = .{
+            .name_cn = "MediaTek 天玑 6300",
+            .name_en = "MediaTek Dimensity 6300",
+        },
+        .D8250 = .{
+            .name_cn = "天玑 8250 星速版",
+            .name_en = "Dimensity 8250 HyperEngine Edition",
+        },
+        .@"D9200+" = .{
+            .name_cn = "天玑 9200+ 星速版",
+            .name_en = "Dimensity 9200+ HyperEngine Edition",
+        },
+        .@"D7300-Energy" = .{
+            .name_cn = "天玑 7300-Energy",
+            .name_en = "Dimensity 7300-Energy",
+        },
+        .SM6225Pro = .{
+            .name_cn = "高通骁龙 685 八核",
+            .name_en = "Qualcomm® Snapdragon™685 Octa-core",
+        },
+        .SM6225_AD = .{
+            .name_cn = "高通骁龙 685 八核",
+            .name_en = "Qualcomm® Snapdragon™685 Octa-core",
+        },
+        .SM6115_AC = .{
+            .name_cn = "高通骁龙 6s 4G Gen1 八核",
+            .name_en = "Qualcomm® Snapdragon® 6s 4G Gen1 Octa-core",
+        },
+        .SM7675_AVALON = .{
+            .name_cn = "第三代骁龙™ 7 Plus 移动平台",
+            .name_en = "Snapdragon™ 7 Plus Gen 3 Mobile Platform",
+        },
+        .MT6991 = .{
+            .name_cn = "MediaTek 天玑 9400",
+            .name_en = "MediaTek Dimensity 9400",
+        },
+        .SM8750 = .{
+            .name_cn = "骁龙®8至尊版移动平台",
+            .name_en = "Snapdragon® 8 Elite Mobile Platform",
+        },
+        .@"D7300 Energy" = .{
+            .name_cn = "天玑 7300 Energy",
+            .name_en = "Dimensity 7300 Energy",
+        },
+        .MT6897 = .{
+            .name_cn = "MediaTek 天玑 8350",
+            .name_en = "MediaTek Dimensity 8350",
+        },
+        .SM8650AC = .{
+            .name_cn = "第三代骁龙®8 移动平台 领先版",
+            .name_en = "Snapdragon® 8 Gen 3 Mobile Platform Leading Version",
+        },
+        .MT6769I = .{
+            .name_cn = "MediaTek Helio G92 Max",
+            .name_en = "MediaTek Helio G92 Max",
+        },
+        .MT6989T = .{
+            .name_cn = "MediaTek 天玑 9300+",
+            .name_en = "MediaTek Dimensity 9300+",
+        },
+        .MT6789H = .{
+            .name_cn = "联发科 曦力G100",
+            .name_en = "MediaTek Helio G100",
+        },
+        .MT6789H_Max = .{
+            .name_cn = "MediaTek 曦力G100 MAX",
+            .name_en = "MediaTek Helio G100 MAX",
+        },
+        .MT6769S = .{
+            .name_cn = "MediaTek Helio G81 Ultra",
+            .name_en = "MediaTek Helio G81 Ultra",
+        },
+        .SM7635 = .{
+            .name_cn = "第三代骁龙®7s 移动平台",
+            .name_en = "Snapdragon® 7s Gen 3 Mobile Platform",
+        },
+        .MT6991T = .{
+            .name_cn = "MediaTek 天玑 9400+",
+            .name_en = "MediaTek Dimensity 9400+",
+        },
+        .MT6835TT = .{
+            .name_cn = "联发科天玑6400",
+            .name_en = "MediaTek Dimensity 6400",
+        },
+        .MT6989T_SUBARU = .{
+            .name_cn = "MediaTek 天玑 9400e",
+            .name_en = "MediaTek Dimensity 9400e",
+        },
+        .MT8781X = .{
+            .name_cn = "联发科 曦力G100",
+            .name_en = "MediaTek Helio G100",
+        },
+        .SM6650 = .{
+            .name_cn = "第四代骁龙®6 移动平台",
+            .name_en = "Snapdragon® 6 Gen 4",
+        },
+        .@"MT6897-Ultra" = .{
+            .name_cn = "MediaTek 天玑 8350 Ultra",
+            .name_en = "MediaTek Dimensity 8350 Ultra",
+        },
+        .D7400 = .{
+            .name_cn = "MediaTek 天玑 7400",
+            .name_en = "MediaTek Dimensity 7400",
+        },
+        .MT6989T_CAYMAN = .{
+            .name_cn = "MediaTek 天玑9400e",
+            .name_en = "MediaTek Dimensity 9400e",
+        },
+        .MT6899_ZK = .{
+            .name_cn = "MediaTek 天玑 8450",
+            .name_en = "MediaTek Dimensity 8450",
+        },
+        .SM8735 = .{
+            .name_cn = "第四代骁龙®8s 移动平台",
+            .name_en = "Snapdragon® 8s Gen 4 Mobile Platform",
+        },
+        .MT6897_Apex = .{
+            .name_cn = "MediaTek 天玑 8350 Apex",
+            .name_en = "MediaTek Dimensity 8350 Apex",
+        },
+        .@"MT6835TT-Max" = .{
+            .name_cn = "联发科天玑6400 Max",
+            .name_en = "MediaTek Dimensity 6400 Max",
+        },
+        .@"Dimensity 7300+" = .{
+            .name_cn = "MediaTek 天玑 7300+",
+            .name_en = "Dimensity 7300+ 5G",
+        },
+        .MT8775 = .{
+            .name_cn = "MediaTek 天玑 7300-Ultra",
+            .name_en = "MediaTek Dimensity 7300-Ultra",
+        },
+        .MT8775_CHROME = .{
+            .name_cn = "MediaTek 天玑 7300-Max",
+            .name_en = "Dimensity 7300-Max",
+        },
+        .SM7750 = .{
+            .name_cn = "第四代骁龙®7移动平台",
+            .name_en = "Snapdragon®7 Gen 4 Mobile Platform",
+        },
+        .MT6991TT = .{
+            .name_cn = "联发科天玑9400+",
+            .name_en = "MediaTek Dimensity 9400+",
+        },
+        .@"Dimensity 7400 Ultra 5G" = .{
+            .name_cn = "MediaTek 天玑 7400 Ultra 5G",
+            .name_en = "Dimensity 7400 Ultra 5G",
+        },
+        .MT6993 = .{
+            .name_cn = "MediaTek 天玑 9500",
+            .name_en = "MediaTek Dimensity 9500",
+        },
+        .SM7635Pro = .{
+            .name_cn = "第四代骁龙®7s移动平台",
+            .name_en = "Snapdragon® 7s Gen 4 Mobile Platform",
+        },
+        .SM8845 = .{
+            .name_cn = "第五代骁龙®8移动平台",
+            .name_en = "Snapdragon® 8 Gen 5 Mobile Platform",
+        },
+        .SM8850 = .{
+            .name_cn = "第五代骁龙®8至尊版移动平台",
+            .name_en = "Snapdragon® 8 Elite Gen 5 Mobile Platform",
+        },
+        .@"Dimensity 7300 Max" = .{
+            .name_cn = "天玑 7300 Max",
+            .name_en = "Dimensity 7300 Max",
+        },
+        .@"MT6835TT-Turbo" = .{
+            .name_cn = "天玑 6400 Turbo",
+            .name_en = "Dimensity 6400 Turbo",
+        },
+        .MT6899T = .{
+            .name_cn = "天玑 8550 SUPER",
+            .name_en = "Dimensity 8550 SUPER",
+        },
+        .MT6835J = .{
+            .name_cn = "MediaTek 天玑 6360 MAX",
+            .name_en = "MediaTek Dimensity 6360 MAX",
+        },
+        .MT6899T_SUPER = .{
+            .name_cn = "天玑 8500 SUPER",
+            .name_en = "Dimensity 8500 SUPER",
+        },
+        .MT6991T_9500s = .{
+            .name_cn = "MediaTek 天玑 9500s",
+            .name_en = "MediaTek Dimensity 9500s",
+        },
+        .MT6853T_MAX = .{
+            .name_cn = "MediaTek 天玑 6300 MAX",
+            .name_en = "MediaTek Dimensity 6300 MAX",
+        },
+        .MT8799_9500s = .{
+            .name_cn = "MediaTek 天玑 9500s",
+            .name_en = "MediaTek Dimensity 9500s",
+        },
+        .@"MediaTek Dimensity 7400 Apex" = .{
+            .name_cn = "MediaTek 天玑 7400 Apex",
+            .name_en = "MediaTek Dimensity 7400 Apex",
+        },
+        .MT6991T_9500s_C1 = .{
+            .name_cn = "天玑 9500s",
+            .name_en = "Dimensity 9500s",
+        },
+        .MT6878_7360_SUPER = .{
+            .name_cn = "MediaTek 天玑 7360 SUPER",
+            .name_en = "MediaTek Dimensity 7360 SUPER",
+        },
+        .MT6878_7400_SUPER = .{
+            .name_cn = "MediaTek 天玑 7400 SUPER",
+            .name_en = "MediaTek Dimensity 7400 SUPER",
+        },
+        .@"MT6835T-Apex" = .{
+            .name_cn = "MediaTek 天玑 6360 Apex",
+            .name_en = "MediaTek Dimensity 6360 Apex",
+        },
+        .MT6878_7360SUPER = .{
+            .name_cn = "天玑 7360 SUPER",
+            .name_en = "Dimensity 7360 SUPER",
+        },
+        .UNISOC_T7300 = .{
+            .name_cn = "UNISOC T7300",
+            .name_en = "UNISOC T7300",
+        },
+        .SM4850 = .{
+            .name_cn = "高通第五代骁龙®4移动平台",
+            .name_en = "Qualcomm Snapdragon®4 Gen 5 Mobile Platform",
+        },
+        .MT6878_7360_MAX = .{
+            .name_cn = "MediaTek 天玑7360 MAX",
+            .name_en = "MediaTek Dimensity 7360 MAX",
+        },
+    },
+}

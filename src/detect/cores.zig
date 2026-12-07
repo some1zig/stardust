@@ -3,6 +3,7 @@
 
 const std = @import("std");
 const vxrt = @import("vxrt");
+const root = @import("../root.zig");
 
 const maxCpus = 256;
 const maxGroups = 16;
@@ -190,4 +191,15 @@ test "formatGhz" {
     try std.testing.expectEqualStrings("4.61 GHz", formatGhz(&b, 4608000));
     try std.testing.expectEqualStrings("3.63 GHz", formatGhz(&b, 3628800));
     try std.testing.expectEqualStrings("1.80 GHz", formatGhz(&b, 1800000));
+}
+
+pub fn sdDetectTotalCoreCount() ?u32 {
+    const io = root.ioHandle orelse return null;
+    const cpu = detect(io) orelse return null;
+    return cpu.totalCores();
+}
+
+pub fn sdDetectClusters() ?Cores {
+    const io = root.ioHandle orelse return null;
+    return detect(io);
 }
