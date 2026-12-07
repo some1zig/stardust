@@ -40,7 +40,7 @@ const Statfs = extern struct {
     f_spare: [4]c_long,
 };
 
-pub fn sdDetectDisk(targetPath: []const u8) ?DiskInfo {
+pub fn sdDetectDiskUsage(targetPath: []const u8) ?DiskInfo {
     if (comptime builtin.os.tag != .linux) return null;
 
     var pathBuf: [std.fs.max_path_bytes]u8 = undefined;

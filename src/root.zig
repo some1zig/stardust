@@ -46,7 +46,7 @@ pub const detectTotalMem = sdmem.sdDetectTotalMem;
 pub const detectAvailableMem = sdmem.sdDetectAvailableMem;
 pub const detectUsedMem = sdmem.sdDetectUsedMem;
 pub const detectShellString = sdshell.sdDetectShellString;
-pub const detectDisk = sdstorage.sdDetectDisk;
+pub const detectDiskUsage = sdstorage.sdDetectDiskUsage;
 
 // Files only run their tests if something references them.
 test {

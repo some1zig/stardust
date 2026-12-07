@@ -22,6 +22,7 @@ Call `stardust.init(i: std.process.Init)` once at startup, then call any `detect
 - `src/detect/soc/`: SoC / Processor detection (`soc.zig`, `map.zon` — `detectSocString`).
 - `src/detect/terminal.zig`: Terminal detection (`detectTerminalString`).
 - `src/detect/uptime.zig`: System uptime in seconds (`detectUptimeSeconds`).
+- `src/detect/storage.zig`: Storage detection (DetectDiskUsage).
 
 ## Testing
 
