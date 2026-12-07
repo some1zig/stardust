@@ -17,7 +17,7 @@ pub fn build(b: *std.Build) void {
     const vxrt = vxrtDep.module("vxrt");
 
     const stardust = b.addModule("stardust", .{
-        .root_source_file = b.path("main.zig"),
+        .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
     });
