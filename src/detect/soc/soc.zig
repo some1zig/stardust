@@ -59,25 +59,22 @@ pub fn sdSocModelToName(modelName: []const u8) ?[]const u8 {
 
 /// Reads SoC info via /dev/__properties__ and returns marketing name.
 /// Falls back to the raw property value if not found in map.zon.
-pub fn getSocName(_: std.Io, out: *[92]u8) Error![]const u8 {
+pub fn sdDetectSocString() ?[]const u8 {
+    _ = root.ioHandle orelse return null;
+    const S = struct {
+        var buf: [92]u8 = undefined;
+    };
+    const out = &S.buf;
     if (nyx.readProp("ro.product.oplus.cpuinfo", out)) |raw| {
         if (sdSocModelToName(raw)) |mapped| return mapped;
         return raw;
     } else |_| {}
 
-    const raw2 = try nyx.readProp("ro.soc.model", out);
+    const raw2 = nyx.readProp("ro.soc.model", out) catch return null;
     var clean = raw2;
     if (clean.len > 0 and clean[clean.len - 1] == 'P') {
         clean = clean[0 .. clean.len - 1];
     }
     if (sdSocModelToName(clean)) |mapped| return mapped;
     return clean;
-}
-
-pub fn sdDetectSocString() ?[]const u8 {
-    const io = root.ioHandle orelse return null;
-    const S = struct {
-        var buf: [92]u8 = undefined;
-    };
-    return getSocName(io, &S.buf) catch return null;
 }

@@ -67,7 +67,8 @@ pub fn countPacman(io: std.Io) ?u32 {
     return null;
 }
 
-pub fn detect(io: std.Io) Pkgs {
+pub fn sdDetectPackagesCount() ?Pkgs {
+    const io = root.ioHandle orelse return null;
     return .{
         .dpkg = countDpkg(io),
         .pacman = countPacman(io),
@@ -87,9 +88,4 @@ test "dpkg count" {
         \\
     ;
     try std.testing.expectEqual(@as(u32, 2), countDpkgStatus(text));
-}
-
-pub fn sdDetectPackagesCount() ?Pkgs {
-    const io = root.ioHandle orelse return null;
-    return detect(io);
 }

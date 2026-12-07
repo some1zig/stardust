@@ -79,7 +79,8 @@ fn switchCode(c: code) []const u8 {
     return n;
 }
 
-pub fn getTerm(init: std.process.Init) ?[]const u8 {
+pub fn sdDetectTerminalString() ?[]const u8 {
+    const init = root.initHandle orelse return null;
     const term = init.environ_map.get("TERM") orelse "/dev/tty";
     if (std.mem.eql(u8, term, "xterm-256color")) {
         // its xterm-256color, nope, thats not good
@@ -100,9 +101,4 @@ pub fn getTerm(init: std.process.Init) ?[]const u8 {
         return prettifyName(termProgram);
     }
     return term;
-}
-
-pub fn sdDetectTerminalString() ?[]const u8 {
-    const i = root.initHandle orelse return null;
-    return getTerm(i);
 }

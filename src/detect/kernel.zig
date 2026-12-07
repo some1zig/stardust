@@ -2,7 +2,8 @@ const std = @import("std");
 
 var kernelBuf: [64]u8 = undefined;
 
-pub fn getKernelRelease(out: *[64]u8) ?[]const u8 {
+pub fn sdDetectKernelReleaseString() ?[]const u8 {
+    const out = &kernelBuf;
     var utsname: std.posix.utsname = undefined;
     const rc = std.os.linux.uname(&utsname);
     if (std.posix.errno(rc) != .SUCCESS) return null;
@@ -38,8 +39,4 @@ pub fn getKernelRelease(out: *[64]u8) ?[]const u8 {
     }
 
     return out[0..pos];
-}
-
-pub fn sdDetectKernelReleaseString() ?[]const u8 {
-    return getKernelRelease(&kernelBuf);
 }

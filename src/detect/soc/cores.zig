@@ -3,7 +3,7 @@
 
 const std = @import("std");
 const vxrt = @import("vxrt");
-const root = @import("../root.zig");
+const root = @import("../../root.zig");
 
 const maxCpus = 256;
 const maxGroups = 16;

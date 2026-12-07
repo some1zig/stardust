@@ -9,7 +9,7 @@ const vxrt = @import("vxrt");
 
 const sdsoc = @import("detect/soc/soc.zig");
 const sdmem = @import("detect/memory.zig");
-const sdcores = @import("detect/cores.zig");
+const sdcores = @import("detect/soc/cores.zig");
 const sdname = @import("detect/name.zig");
 const sdhost = @import("detect/host.zig");
 const sdkernel = @import("detect/kernel.zig");
