@@ -15,8 +15,9 @@ Stardust reads system information directly from `/proc`, `/sys`, and Android's `
 - `info/astkernel.zig`: Kernel release string (`uname`).
 - `info/astpkg.zig`: Package count detection (`dpkg`, `pacman`).
 - `info/astrom.zig`: Android ROM name and version detection.
-- `info/astsoc.zig`: SoC / processor detection.
+- `info/astsoc.zig`: SoC / Processor detection.
 - `info/asttime.zig`: System uptime in seconds.
+- `info/asterm.zig`: Terminal detection.
 - `info/astxml.zig`: XML config helpers.
 
 ## Testing
