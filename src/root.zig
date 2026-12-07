@@ -98,7 +98,7 @@ pub fn detectPackagesCount() ?astpkg.Pkgs {
 // Detection won't be perfect.
 pub fn detectTerminalString() ?[]const u8 {
     const i = initHandle orelse return null;
-    asterm.getTerm(i);
+    return asterm.getTerm(i);
 }
 
 // Hostname/Nodename if known, this internally uses,
