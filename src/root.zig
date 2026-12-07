@@ -18,6 +18,7 @@ const sdtime = @import("detect/uptime.zig");
 const sdpkg = @import("detect/packages.zig");
 const sderm = @import("detect/terminal/terminal.zig");
 const sdshell = @import("detect/shell/shell.zig");
+const sdstorage = @import("detect/storage.zig");
 
 pub var ioHandle: ?std.Io = null;
 pub var initHandle: ?std.process.Init = null;
@@ -45,6 +46,7 @@ pub const detectTotalMem = sdmem.sdDetectTotalMem;
 pub const detectAvailableMem = sdmem.sdDetectAvailableMem;
 pub const detectUsedMem = sdmem.sdDetectUsedMem;
 pub const detectShellString = sdshell.sdDetectShellString;
+pub const detectDisk = sdstorage.sdDetectDisk;
 
 // Files only run their tests if something references them.
 test {

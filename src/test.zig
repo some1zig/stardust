@@ -24,9 +24,11 @@ fn findFishVersion(buf: []const u8) ?[]const u8 {
 pub fn main(init: std.process.Init) !void {
     _ = stardust.init(init);
     if (stardust.detectShellString(&exeOut)) |shell| {
-        std.debug.print("Shell -> {s}\n", .{shell.name});
+        std.debug.print("Shell -> {s} {s}\n", .{ shell.name, shell.version.? });
         //        std.debug.print("version -> {s}\n", .{shell.version orelse ""});
     } else {
         std.debug.print("Shell -> null\n", .{});
     }
+    const storage = stardust.detectDisk("/storage/emulated/0").?;
+    std.debug.print("{d} GB / {d} GB", .{ storage.freeBytes / ((1000 * 1000) * 1000), storage.totalBytes / ((1000 * 1000) * 1000) });
 }
