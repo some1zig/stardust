@@ -19,7 +19,9 @@ pub fn sdDetectShellString(io: std.Io, exeOut: *[std.fs.max_path_bytes]u8) ?Shel
         };
     }
 
-    const shellPath = std.posix.getenv("SHELL") orelse return null;
+    const root = @import("../../root.zig");
+    const init = root.initHandle orelse return null;
+    const shellPath = init.environ_map.get("SHELL") orelse return null;
     if (shellPath.len == 0) return null;
 
     return .{

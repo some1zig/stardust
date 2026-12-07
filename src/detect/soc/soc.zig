@@ -30,22 +30,20 @@ pub const Error = error{
 
 const socMap = blk: {
     @setEvalBranchQuota(100_000);
-    const parsed = std.zon.parse.fromSlice(
-        SocMapFile,
-        std.heap.page_allocator,
-        socMapBytes,
-        null,
-        .{},
-    ) catch @compileError("Failed to parse map.zon");
-
-    var kvsBuf: [256]struct { []const u8, SocInfo } = undefined;
-    var count: usize = 0;
-    var it = parsed.processors.iterator();
-    while (it.next()) |entry| {
-        kvsBuf[count] = .{ entry.key_ptr.*, entry.value_ptr.* };
-        count += 1;
+    const parsed = @import("map.zon");
+    const field_names = @typeInfo(@TypeOf(parsed.processors)).@"struct".field_names;
+    var kvsBuf: [field_names.len]struct { []const u8, SocInfo } = undefined;
+    for (field_names, 0..) |name, i| {
+        const val = @field(parsed.processors, name);
+        kvsBuf[i] = .{
+            name,
+            .{
+                .nameCn = val.name_cn,
+                .nameEn = val.name_en,
+            },
+        };
     }
-    break :blk std.StaticStringMap(SocInfo).initComptime(kvsBuf[0..count]);
+    break :blk std.StaticStringMap(SocInfo).initComptime(&kvsBuf);
 };
 
 pub fn sdSocModelToInfo(modelName: []const u8) ?SocInfo {
