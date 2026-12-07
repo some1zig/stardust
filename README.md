@@ -11,7 +11,7 @@ Call `stardust.init(i: std.process.Init)` once at startup, then call any `detect
 ## Modules
 
 - `src/root.zig`: Public API (`init` and `detect*` exports).
-- `src/detect/cores.zig`: CPU core count and frequency cluster detection (`detectTotalCoreCount`, `detectClusters`).
+- `src/detect/soc/cores.zig`: CPU core count and frequency cluster detection (`detectTotalCoreCount`, `detectClusters`).
 - `src/detect/host.zig`: Device model and marketing name detection (`detectDeviceModelString`, `detectDeviceMarketingString`).
 - `src/detect/kernel.zig`: Kernel release string (`detectKernelReleaseString`).
 - `src/detect/memory.zig`: `/proc/meminfo` parser (`detectTotalMem`, `detectAvailableMem`, `detectUsedMem`).
