@@ -4,10 +4,12 @@
 //! the raw value, or null when it can't be detected (or init was never called).
 //! Sizes are in bytes, frequencies in kHz. Frontends do the formatting.
 
-const std = @import("std");
-const vxrt = @import("vxrt");
+pub const std = @import("std");
+pub const vxrt = @import("vxrt");
+pub const nyx = @import("nyx");
 
 const sdsoc = @import("detect/soc/soc.zig");
+const sdgfx = @import("detect/soc/graphics.zig");
 const sdmem = @import("detect/memory.zig");
 const sdcores = @import("detect/soc/cores.zig");
 const sdname = @import("detect/name.zig");
@@ -47,6 +49,7 @@ pub const detectAvailableMem = sdmem.sdDetectAvailableMem;
 pub const detectUsedMem = sdmem.sdDetectUsedMem;
 pub const detectShellString = sdshell.sdDetectShellString;
 pub const detectDiskUsage = sdstorage.sdDetectDiskUsage;
+pub const detectGraphics = sdgfx.sdDetectGraphicsString();
 
 // Files only run their tests if something references them.
 test {
