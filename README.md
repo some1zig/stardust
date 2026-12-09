@@ -48,12 +48,12 @@ All public symbols are exported from `src/root.zig`.
 
 | Export | Underlying Implementation | Description |
 | --- | --- | --- |
-| `detectSocString` | `sdsoc.sdDetectSocString` | SoC / processor name |
-| `detectGraphics` | `sdgfx.sdDetectGraphicsString` | GPU / graphics string |
+| `detectSystemOnChipString` | `sdsoc.sdDetectSocString` | SoC / processor name |
+| `detectGraphicString` | `sdgfx.sdDetectGraphicsString` | GPU / graphics string |
 | `detectTotalCoreCount` | `sdcores.sdDetectTotalCoreCount` | Total CPU core count |
 | `detectClusters` | `sdcores.sdDetectClusters` | CPU frequency clusters (frequencies in kHz) |
-| `detectUsername` | `sdname.sdDetectUsername` | Current username |
-| `detectHostname` | `sdname.sdDetectHostname` | System hostname |
+| `detectUsernameString` | `sdname.sdDetectUsername` | Current username |
+| `detectHostnameString` | `sdname.sdDetectHostname` | System hostname |
 | `detectDeviceModelString` | `sdhost.sdDetectDeviceModelString` | Device model string |
 | `detectDeviceMarketingString` | `sdhost.sdDetectDeviceMarketingString` | Device marketing name |
 | `detectKernelReleaseString` | `sdkernel.sdDetectKernelReleaseString` | Kernel release string |
@@ -61,12 +61,13 @@ All public symbols are exported from `src/root.zig`.
 | `detectRomString` | `sdrom.sdDetectRomString` | Android ROM name |
 | `detectRomVersion` | `sdrom.sdDetectRomVersion` | Android ROM version |
 | `detectPackagesCount` | `sdpkg.sdDetectPackagesCount` | Installed package count |
-| `detectTerminalString` | `sderm.sdDetectTerminalString` | Terminal emulator name |
-| `detectTerminalVersion` | `sderm.sdDetectTerminalVersion` | Terminal emulator version |
-| `detectTotalMem` | `sdmem.sdDetectTotalMem` | Total memory in bytes |
-| `detectAvailableMem` | `sdmem.sdDetectAvailableMem` | Available memory in bytes |
-| `detectUsedMem` | `sdmem.sdDetectUsedMem` | Used memory in bytes |
-| `detectShellString` | `sdshell.sdDetectShellString` | Active shell (`ShellInfo`: `name`, `path`, `version`) via `SHELL` + `dpkg`, `/proc` walk fallback, or `SHELL` fallback |
+| `detectTerminalNameString` | `sderm.sdDetectTerminalString` | Terminal emulator name |
+| `detectTerminalVersionString` | `sderm.sdDetectTerminalVersion` | Terminal emulator version |
+| `detectTotalMemeory`    | `sdmem.sdDetectTotalMem` | Total memory in bytes |
+| `detectFreeMemory`      | `sdmem.sdDetectAvailableMem` | Available memory in bytes |
+| `detectUsedMemory`      | `sdmem.sdDetectUsedMem` | Used memory in bytes |
+| `shellDetectNameString` | `sdshell.sdDetectShellString` | Active shell name via `SHELL` env or `/proc` walk fallback |
+| `shellDetectVersionString` | `sdshell.sdDetectShellVersion` | Active shell version via `dpkg` or `/proc` walk fallback |
 | `detectDiskUsage` | `sdstorage.sdDetectDiskUsage` | Disk usage |
 
 ## Testing

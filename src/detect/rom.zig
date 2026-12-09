@@ -36,19 +36,22 @@ const romProps = [_]RomProp{
     .{ .prop = "ro.build.version.release", .name = "Android" },
 };
 
-fn detectOplusName(brandBuf: *[92]u8) []const u8 {
+fn detectOplusName(brandBuf: *[92]u8, ver: []const u8) []const u8 {
     const brand = nyx.readProp("ro.product.brand", brandBuf) catch return "ColorOS";
-    if (std.ascii.eqlIgnoreCase(brand, "OnePlus")) return "OxygenOS";
     if (std.ascii.eqlIgnoreCase(brand, "realme")) return "realme UI";
+    if (std.ascii.eqlIgnoreCase(brand, "OnePlus")) {
+        // OxygenOS ended at 16, 17+ is ColorOS
+        if (parseMajorVersion(ver) orelse 0 > 16) return "ColorOS";
+        return "OxygenOS";
+    }
     return "ColorOS";
 }
-
 pub fn detect(_: std.Io, buf: *[92]u8) Rom {
     if (nyx.readProp("ro.build.version.oplusrom.display", buf)) |raw| {
         const ver = trimZeros(raw);
         if (ver.len > 0) {
             var brandBuf: [92]u8 = undefined;
-            return .{ .name = detectOplusName(&brandBuf), .version = ver };
+            return .{ .name = detectOplusName(&brandBuf, ver), .version = ver };
         }
     } else |_| {}
 

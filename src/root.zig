@@ -30,26 +30,27 @@ pub fn init(i: std.process.Init) void {
     initHandle = i;
 }
 
-pub const detectSocString = sdsoc.sdDetectSocString;
-pub const detectUsername = sdname.sdDetectUsername;
-pub const detectHostname = sdname.sdDetectHostname;
+pub const detectSystemOnChipString = sdsoc.sdDetectSocString;
+pub const detectUsernameString = sdname.sdDetectUsername;
+pub const detectHostnameString = sdname.sdDetectHostname;
 pub const detectDeviceModelString = sdhost.sdDetectDeviceModelString;
 pub const detectDeviceMarketingString = sdhost.sdDetectDeviceMarketingString;
 pub const detectKernelReleaseString = sdkernel.sdDetectKernelReleaseString;
 pub const detectUptimeSeconds = sdtime.sdDetectUptimeSeconds;
-pub const detectRomString = sdrom.sdDetectRomString;
-pub const detectRomVersion = sdrom.sdDetectRomVersion;
+pub const detectRomNameString = sdrom.sdDetectRomString;
+pub const detectRomVersionInt = sdrom.sdDetectRomVersion;
 pub const detectPackagesCount = sdpkg.sdDetectPackagesCount;
-pub const detectTerminalString = sderm.sdDetectTerminalString;
-pub const detectTerminalVersion = sderm.sdDetectTerminalVersion;
+pub const detectTerminalNameString = sderm.sdDetectTerminalString;
+pub const detectTerminalVersionString = sderm.sdDetectTerminalVersion;
 pub const detectTotalCoreCount = sdcores.sdDetectTotalCoreCount;
 pub const detectClusters = sdcores.sdDetectClusters;
-pub const detectTotalMem = sdmem.sdDetectTotalMem;
-pub const detectAvailableMem = sdmem.sdDetectAvailableMem;
-pub const detectUsedMem = sdmem.sdDetectUsedMem;
-pub const detectShellString = sdshell.sdDetectShellString;
+pub const detectTotalMemory = sdmem.sdDetectTotalMem;
+pub const detectFreeMemory = sdmem.sdDetectAvailableMem;
+pub const detectUsedMemory = sdmem.sdDetectUsedMem;
+pub const DetectShellNameString = sdshell.sdDetectShellString;
+pub const DetectShellVersionString = sdshell.sdDetectShellVersion;
 pub const detectDiskUsage = sdstorage.sdDetectDiskUsage;
-pub const detectGraphics = sdgfx.sdDetectGraphicsString;
+pub const detectGraphicsNameString = sdgfx.sdDetectGraphicsString;
 
 // Files only run their tests if something references them.
 test {

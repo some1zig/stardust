@@ -60,7 +60,7 @@ fn readProcStatParent(io: std.Io, pid: i32, commOut: *[64]u8) ?struct { ppid: i3
     };
 }
 
-fn readProcExe(io: std.Io, pid: i32, exeOut: *[std.fs.max_path_bytes]u8) ?[]const u8 {
+fn readProcExe(io: std.Io, pid: i32, exeOut: []u8) ?[]const u8 {
     var linkBuf: [64]u8 = undefined;
     const linkPath = std.fmt.bufPrint(&linkBuf, "/proc/{d}/exe", .{pid}) catch return null;
     const len = std.Io.Dir.cwd().readLink(io, linkPath, exeOut) catch return null;
@@ -68,7 +68,7 @@ fn readProcExe(io: std.Io, pid: i32, exeOut: *[std.fs.max_path_bytes]u8) ?[]cons
     return exeOut[0..len];
 }
 
-pub fn sdShellWalkProc(io: std.Io, exeOut: *[std.fs.max_path_bytes]u8) ?FoundShell {
+pub fn sdShellWalkProc(io: std.Io, exeOut: []u8) ?FoundShell {
     if (comptime builtin.os.tag != .linux) return null;
 
     var curPid: i32 = @intCast(std.os.linux.getppid());

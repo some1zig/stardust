@@ -23,7 +23,25 @@ pub fn sdDetectShellName(init: std.process.Init) ?[]const u8 {
     return clean;
 }
 
-pub fn sdDetectShellString(exeOut: *[std.fs.max_path_bytes]u8) ?ShellInfo {
+pub fn sdDetectShellString(exeOut: []u8) ?[]const u8 {
+    if (comptime builtin.os.tag == .windows) return null;
+    const root = @import("../../root.zig");
+
+    if (root.initHandle) |init| {
+        if (sdDetectShellName(init)) |name| {
+            return name;
+        }
+    }
+
+    const io = root.ioHandle orelse return null;
+    if (processTree.sdShellWalkProc(io, exeOut)) |procShell| {
+        return procShell.name;
+    }
+
+    return null;
+}
+
+pub fn sdDetectShellVersion(exeOut: []u8) ?[]const u8 {
     if (comptime builtin.os.tag == .windows) return null;
     const root = @import("../../root.zig");
     const Static = struct {
@@ -32,33 +50,18 @@ pub fn sdDetectShellString(exeOut: *[std.fs.max_path_bytes]u8) ?ShellInfo {
 
     if (root.initHandle) |init| {
         if (sdDetectShellName(init)) |name| {
-            const shellPath = init.environ_map.get("SHELL").?;
             if (queryPackages.detectWithDpkg(init, name, &Static.verBuf)) |ver| {
-                return .{
-                    .name = name,
-                    .path = shellPath,
-                    .version = ver,
-                };
+                return ver;
             }
         }
     }
 
     const io = root.ioHandle orelse return null;
     if (processTree.sdShellWalkProc(io, exeOut)) |procShell| {
-        return .{
-            .name = procShell.name,
-            .path = procShell.path,
-            .version = processTree.sdDetectShellVersion(procShell.name, procShell.path, &Static.verBuf),
-        };
+        return processTree.sdDetectShellVersion(procShell.name, procShell.path, &Static.verBuf);
     }
-    const init = root.initHandle orelse return null;
-    const shellPath = init.environ_map.get("SHELL") orelse return null;
-    if (shellPath.len == 0) return null;
 
-    return .{
-        .name = processTree.sdShellPathToName(shellPath),
-        .path = shellPath,
-    };
+    return null;
 }
 
 test "sdDetectShellString returns null when uninitialized" {
@@ -74,7 +77,8 @@ test "sdDetectShellString returns null when uninitialized" {
     root.initHandle = null;
 
     var exeOut: [std.fs.max_path_bytes]u8 = undefined;
-    try std.testing.expectEqual(@as(?ShellInfo, null), sdDetectShellString(&exeOut));
+    try std.testing.expectEqual(@as(?[]const u8, null), sdDetectShellString(&exeOut));
+    try std.testing.expectEqual(@as(?[]const u8, null), sdDetectShellVersion(&exeOut));
 }
 
 test "sdDetectShellString with testing io" {
@@ -90,8 +94,10 @@ test "sdDetectShellString with testing io" {
     root.initHandle = null;
 
     var exeOut: [std.fs.max_path_bytes]u8 = undefined;
-    if (sdDetectShellString(&exeOut)) |info| {
-        try std.testing.expect(info.name.len > 0);
-        try std.testing.expect(info.path.len > 0);
+    if (sdDetectShellString(&exeOut)) |name| {
+        try std.testing.expect(name.len > 0);
+    }
+    if (sdDetectShellVersion(&exeOut)) |ver| {
+        try std.testing.expect(ver.len > 0);
     }
 }
